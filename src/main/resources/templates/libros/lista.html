@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Libros | DAWI T2</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+<header class="cabecera">
+    <div>
+        <h1>Gestión de Libros</h1>
+        <p class="subtitulo">DAWI_T5XX_01_T2_MEZA_ERICK · Spring Boot + Spring Data JPA + SQL Server</p>
+    </div>
+    <nav class="acciones-cabecera">
+        <a class="boton" th:href="@{/libros/nuevo}">+ Nuevo libro</a>
+        <a class="boton boton-secundario" th:href="@{/api/libros}" target="_blank" rel="noopener">Ver API JSON</a>
+    </nav>
+</header>
+
+<main class="contenedor">
+
+    <!-- Mensajes de éxito / error -->
+    <div class="alerta alerta-exito" th:if="${mensajeExito}" th:text="${mensajeExito}"></div>
+    <div class="alerta alerta-error" th:if="${mensajeError}" th:text="${mensajeError}"></div>
+
+    <p class="contador" th:text="|${#lists.size(libros)} libro(s) registrados|"></p>
+
+    <table class="tabla">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Título</th>
+            <th>Autor</th>
+            <th>ISBN</th>
+            <th>Stock</th>
+            <th class="col-acciones">Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="l : ${libros}">
+            <td th:text="${l.id}">1</td>
+            <td th:text="${l.titulo}">Título</td>
+            <td th:text="${l.autor}">Autor</td>
+            <td th:text="${l.isbn}">9780000000000</td>
+            <td>
+                <span th:text="${l.stock}">0</span>
+                <span th:if="${l.stock == 0}" class="sin-dato">(sin stock)</span>
+            </td>
+            <td class="col-acciones">
+                <a class="boton boton-mini" th:href="@{/libros/editar/{id}(id=${l.id})}">Editar</a>
+                <form method="post"
+                      class="en-linea"
+                      th:action="@{/libros/eliminar/{id}(id=${l.id})}"
+                      onsubmit="return confirm('¿Confirma que desea eliminar este libro?');">
+                    <button type="submit" class="boton boton-peligro boton-mini">Eliminar</button>
+                </form>
+                <form method="post"
+                      class="form-reserva"
+                      th:action="@{/libros/reservar/{id}(id=${l.id})}">
+                    <input type="number" name="cantidad" min="1" value="1" title="Cantidad a reservar">
+                    <button type="submit" class="boton boton-mini">Reservar</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(libros)}">
+            <td colspan="6" class="tabla-vacia">No hay libros registrados. Agregue uno con el botón Nuevo libro.</td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+
+<footer class="pie">
+    <span>Evaluación T2 · Desarrollo de Aplicaciones Web I · Cibertec</span>
+</footer>
+
+</body>
+</html>

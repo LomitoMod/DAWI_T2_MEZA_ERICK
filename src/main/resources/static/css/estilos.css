@@ -1,0 +1,228 @@
+:root {
+    --azul: #1f4e79;
+    --azul-claro: #eaf1f8;
+    --gris: #5b6770;
+    --borde: #d6dde4;
+    --verde: #1e7b45;
+    --rojo: #b3261e;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    color: #1c2730;
+    background: #f4f7fa;
+}
+
+.cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 28px;
+    background: var(--azul);
+    color: #fff;
+}
+
+.cabecera h1 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.subtitulo {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #cfe0ef;
+}
+
+.acciones-cabecera {
+    display: flex;
+    gap: 10px;
+}
+
+.contenedor {
+    max-width: 1080px;
+    margin: 24px auto 40px;
+    padding: 0 20px;
+}
+
+.boton {
+    display: inline-block;
+    padding: 9px 16px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: var(--azul);
+    color: #fff;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.boton:hover {
+    filter: brightness(1.1);
+}
+
+.boton-secundario {
+    background: #fff;
+    color: var(--azul);
+    border-color: var(--borde);
+}
+
+.boton-peligro {
+    background: var(--rojo);
+}
+
+.boton-mini {
+    padding: 5px 10px;
+    font-size: 13px;
+}
+
+.alerta {
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    border-left: 5px solid;
+}
+
+.alerta-exito {
+    background: #e8f6ee;
+    border-color: var(--verde);
+    color: var(--verde);
+}
+
+.alerta-error {
+    background: #fdeceb;
+    border-color: var(--rojo);
+    color: var(--rojo);
+}
+
+.contador {
+    color: var(--gris);
+    font-size: 13px;
+}
+
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.tabla thead th {
+    background: var(--azul-claro);
+    color: var(--azul);
+    text-align: left;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+    padding: 12px;
+    border-bottom: 1px solid var(--borde);
+}
+
+.tabla tbody td {
+    padding: 12px;
+    font-size: 14px;
+    border-bottom: 1px solid #eef2f6;
+    vertical-align: middle;
+}
+
+.tabla tbody tr:hover {
+    background: #fafcfe;
+}
+
+.col-acciones {
+    width: 250px;
+    white-space: nowrap;
+}
+
+.en-linea {
+    display: inline;
+    margin: 0 0 0 6px;
+}
+
+.form-reserva {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+    margin: 6px 0 0;
+}
+
+.form-reserva input {
+    width: 60px;
+    padding: 5px 6px;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.sin-dato {
+    color: var(--gris);
+    font-style: italic;
+}
+
+.tabla-vacia {
+    text-align: center;
+    color: var(--gris);
+    padding: 24px;
+}
+
+.tarjeta-formulario {
+    max-width: 560px;
+    background: #fff;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    padding: 24px;
+}
+
+.campo {
+    margin-bottom: 16px;
+}
+
+.campo label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--azul);
+}
+
+.campo input,
+.campo select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--borde);
+    border-radius: 6px;
+    font-size: 14px;
+    background: #fff;
+}
+
+.entrada-error {
+    border-color: var(--rojo) !important;
+}
+
+.mensaje-error {
+    margin: 6px 0 0;
+    color: var(--rojo);
+    font-size: 13px;
+}
+
+.pie-formulario {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.pie {
+    padding: 16px 28px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--gris);
+}
